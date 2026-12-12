@@ -122,6 +122,115 @@ function PartIcon({ part }) {
   return <AbsoluteFill style={{ background: "transparent" }}><svg viewBox={`0 0 ${BOX} ${BOX}`} width="100%" height="100%">{body}</svg></AbsoluteFill>;
 }
 
+// The hero film: a request typed into Claude Code, Coase doing it in Chrome, and the answer. Drawn in code, looped.
+const FW = 1040, FH = 600, FILM = 330, LEFT = 380, TOP = 40, BAR = 44;
+const glide = Easing.bezier(0.22, 1, 0.36, 1);
+const PROMPT = "Book a table for four on Friday at 7.";
+const REPLY = "Done. You have a table for 4 on Friday, Dec 18 at 7:00 PM. The confirmation is in your email.";
+const MOVES = [
+  [0, 930, 540], [96, 930, 540], [118, 511, 236], [138, 511, 236], [158, 717, 236], [172, 717, 236],
+  [192, 700, 325], [204, 700, 325], [224, 508, 404], [FILM, 508, 404],
+];
+const CLICKS = [122, 162, 196, 228];
+const SLOTS = ["6:00", "6:30", "7:00", "7:30", "8:00"];
+const mono = 'ui-monospace, "SF Mono", Menlo, monospace';
+
+function cursorAt(f) {
+  for (let i = 0; i < MOVES.length - 1; i++) {
+    const [a, ax, ay] = MOVES[i], [b, bx, by] = MOVES[i + 1];
+    if (f <= b) {
+      const t = interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: glide });
+      return [ax + (bx - ax) * t, ay + (by - ay) * t];
+    }
+  }
+  return MOVES[MOVES.length - 1].slice(1);
+}
+const typed = (text, f, a, b) => text.slice(0, Math.floor(interpolate(f, [a, b], [0, text.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })));
+const abs = (x, y, w, h, style = {}) => ({ position: "absolute", left: x, top: y, width: w, height: h, ...style });
+
+function Film() {
+  const f = useCurrentFrame();
+  const fade = interpolate(f, [0, 10, FILM - 16, FILM], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const party = f >= CLICKS[0] ? "4 people" : "2 people";
+  const date = f >= CLICKS[1] ? "Fri, Dec 18" : "Today";
+  const picked = f >= CLICKS[2];
+  const booked = f >= CLICKS[3] + 6;
+  const bookedIn = interpolate(f, [CLICKS[3] + 6, CLICKS[3] + 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: glide });
+  const working = f >= 64 && f < 244;
+  const [cx, cy] = cursorAt(f);
+  const lastClick = CLICKS.filter((c) => c <= f).pop();
+  const pulse = lastClick !== undefined ? interpolate(f - lastClick, [0, 14], [0, 1], { extrapolateRight: "clamp" }) : 1;
+  // The eyes reading the page: a cobalt line sweeping down, once before acting and once to check the result.
+  const scan = (a, b) => (f >= a && f <= b ? interpolate(f, [a, b], [TOP + BAR, FH]) : null);
+  const scanY = scan(70, 94) ?? scan(CLICKS[3] + 10, CLICKS[3] + 30);
+  const field = (x, label, value, hot) => (
+    <div style={abs(x, 130, 190, 44, { border: `1.5px solid ${hot ? C.ink : C.line}`, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 14px", fontSize: 15, fontWeight: 500, color: C.ink, background: "#fff" })}>
+      {value}<span style={{ color: C.muted, fontSize: 11 }}>▼</span>
+      <div style={{ position: "absolute", top: -24, left: 0, fontSize: 11.5, fontWeight: 600, letterSpacing: ".06em", textTransform: "uppercase", color: C.muted }}>{label}</div>
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{ background: "#fff", fontFamily: "Inter, sans-serif", overflow: "hidden" }}>
+      {/* Window */}
+      <div style={abs(0, 0, FW, TOP, { background: "#F3F4F6", borderBottom: `1px solid ${C.line}`, display: "flex", alignItems: "center", gap: 8, paddingLeft: 18 })}>
+        {[0, 1, 2].map((i) => <div key={i} style={{ width: 11, height: 11, borderRadius: 6, background: "#D1D5DB" }} />)}
+      </div>
+      {/* Claude Code */}
+      <div style={abs(0, TOP, LEFT, FH - TOP, { background: C.ink, padding: "22px 26px", color: "#F3F4F6", fontFamily: mono, fontSize: 15.5, lineHeight: 1.6 })}>
+        <div style={{ fontSize: 12, color: "#9CA3AF", letterSpacing: ".04em", marginBottom: 22 }}>Claude Code</div>
+        <div style={{ opacity: fade, display: "flex", gap: 10 }}>
+          <span style={{ color: "#9CA3AF" }}>›</span>
+          <span>{typed(PROMPT, f, 14, 58)}{f < 62 && Math.floor(f / 8) % 2 === 0 ? <span style={{ background: "#F3F4F6" }}>&nbsp;</span> : null}</span>
+        </div>
+        {working && <div style={{ opacity: fade, marginTop: 22, color: "#9CA3AF", display: "flex", alignItems: "center", gap: 10 }}>
+          <span style={{ width: 8, height: 8, borderRadius: 2, background: C.eyes, opacity: 0.5 + 0.5 * Math.sin(f / 4) }} />
+          Using Coase in Chrome{".".repeat(1 + (Math.floor(f / 10) % 3))}
+        </div>}
+        {f >= 244 && <div style={{ opacity: fade, marginTop: 22, display: "flex", gap: 10 }}>
+          <span style={{ width: 8, height: 8, borderRadius: 2, background: C.earsFill, marginTop: 8, flex: "none" }} />
+          <span style={{ color: "#E5E7EB" }}>{typed(REPLY, f, 246, 290)}</span>
+        </div>}
+      </div>
+      {/* Chrome */}
+      <div style={abs(LEFT, TOP, FW - LEFT, BAR, { borderBottom: `1px solid ${C.line}`, display: "flex", alignItems: "center", padding: "0 16px" })}>
+        <div style={{ flex: 1, height: 26, borderRadius: 13, background: "#F3F4F6", display: "flex", alignItems: "center", padding: "0 14px", fontSize: 12.5, color: C.muted }}>Reservations</div>
+      </div>
+      <div style={{ ...abs(LEFT, TOP + BAR, FW - LEFT, FH - TOP - BAR), opacity: fade }}>
+        {!booked ? <div style={{ position: "absolute", inset: 0 }}>
+          <div style={abs(36, 30, 500, 40, { fontFamily: '"Familjen Grotesk", Inter, sans-serif', fontWeight: 600, fontSize: 30, letterSpacing: "-0.02em", color: C.ink })}>Book a table</div>
+          <div style={abs(36, 72, 500, 20, { fontSize: 14.5, color: C.muted })}>Choose a party size, a date and a time.</div>
+          {field(36, "Party", party, f >= CLICKS[0] && f < CLICKS[0] + 20)}
+          {field(242, "Date", date, f >= CLICKS[1] && f < CLICKS[1] + 20)}
+          <div style={abs(36, 196, 200, 16, { fontSize: 11.5, fontWeight: 600, letterSpacing: ".06em", textTransform: "uppercase", color: C.muted })}>Time</div>
+          {SLOTS.map((t, i) => {
+            const on = picked && t === "7:00";
+            return <div key={t} style={abs(36 + i * 116, 220, 104, 42, { borderRadius: 10, border: `1.5px solid ${on ? C.ink : C.line}`, background: on ? C.ink : "#fff", color: on ? "#fff" : C.ink, display: "grid", placeItems: "center", fontSize: 15, fontWeight: 500 })}>{t} PM</div>;
+          })}
+          <div style={abs(36, 296, 184, 48, { borderRadius: 10, background: C.ink, color: "#fff", display: "grid", placeItems: "center", fontSize: 15.5, fontWeight: 600 })}>Reserve</div>
+        </div> : <div style={{ position: "absolute", inset: 0, opacity: bookedIn, transform: `translateY(${(1 - bookedIn) * 10}px)` }}>
+          <div style={abs(36, 40, 44, 44, { borderRadius: 12, background: C.earsFill, display: "grid", placeItems: "center", fontSize: 22, color: C.ink, fontWeight: 700 })}>✓</div>
+          <div style={abs(36, 104, 560, 40, { fontFamily: '"Familjen Grotesk", Inter, sans-serif', fontWeight: 600, fontSize: 30, letterSpacing: "-0.02em", color: C.ink })}>You're booked.</div>
+          <div style={abs(36, 150, 560, 24, { fontSize: 17, color: C.ink })}>Table for 4 · Friday, Dec 18 · 7:00 PM</div>
+          <div style={abs(36, 180, 560, 24, { fontSize: 14.5, color: C.muted })}>We sent the confirmation to your email.</div>
+        </div>}
+        {scanY !== null && <div style={abs(0, scanY - TOP - BAR - 40, FW - LEFT, 40, { background: `linear-gradient(to bottom, transparent, ${C.eyes}1F)`, borderBottom: `2px solid ${C.eyes}` })} />}
+      </div>
+      {/* The hands: a pointer, with a ring on each click */}
+      {f >= 90 && f < 244 && <div style={{ position: "absolute", left: cx, top: cy, opacity: fade }}>
+        {pulse < 1 && <div style={{ position: "absolute", left: -18 * pulse - 4, top: -18 * pulse - 4, width: 8 + 36 * pulse, height: 8 + 36 * pulse, borderRadius: "50%", border: `2px solid ${C.hands}`, opacity: 1 - pulse }} />}
+        <svg width="22" height="26" viewBox="0 0 22 26" style={{ position: "absolute", left: -3, top: -2 }}><path d="M3 2 L3 21 L8 16.5 L11.5 24 L15 22.5 L11.5 15 L18 15 Z" fill={C.ink} stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" /></svg>
+      </div>}
+    </AbsoluteFill>
+  );
+}
+
+const filmEl = document.getElementById("film");
+if (filmEl) createRoot(filmEl).render(
+  <Player component={Film} durationInFrames={FILM} fps={30} compositionWidth={FW} compositionHeight={FH}
+    style={{ width: "100%", aspectRatio: `${FW} / ${FH}` }} autoPlay loop controls={false} clickToPlay={false}
+    doubleClickToFullscreen={false} spaceKeyToPlayOrPause={false} acknowledgeRemotionLicense />,
+);
+
 for (const el of document.querySelectorAll("[data-part]")) createRoot(el).render(
   <Player component={PartIcon} inputProps={{ part: el.dataset.part }} durationInFrames={CYCLE} fps={30} compositionWidth={BOX} compositionHeight={BOX}
     style={{ width: "100%", height: "100%" }} autoPlay loop controls={false} clickToPlay={false} doubleClickToFullscreen={false}
