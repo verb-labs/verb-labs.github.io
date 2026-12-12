@@ -128,22 +128,13 @@ for (const el of document.querySelectorAll("[data-part]")) createRoot(el).render
     spaceKeyToPlayOrPause={false} acknowledgeRemotionLicense />,
 );
 
-// The Coase extension's Chrome Web Store page. Empty until it is listed; the button says so instead of linking nowhere.
-const EXTENSION_URL = "";
-const store = document.getElementById("store");
-if (store) {
-  if (EXTENSION_URL) { store.href = EXTENSION_URL; store.target = "_blank"; store.rel = "noopener"; }
-  else { store.textContent = "Not listed yet"; store.setAttribute("aria-disabled", "true"); }
-}
-
 // The one line people paste into their agent. It points at this site's setup file, wherever the site is served.
-const line = document.getElementById("line");
-if (line) {
-  const setup = new URL("setup.md", location.href).href;
-  line.textContent = `Set up Coase for me: ${setup}`;
-  const btn = document.getElementById("copy");
+const setupLine = `Set up Coase for me: ${new URL("setup.md", location.href).href}`;
+for (const bar of document.querySelectorAll("[data-copyline]")) {
+  const code = bar.querySelector("code"), btn = bar.querySelector("button");
+  code.textContent = setupLine;
   btn.onclick = async () => {
-    await navigator.clipboard.writeText(line.textContent);
+    await navigator.clipboard.writeText(setupLine);
     btn.textContent = "Copied";
     setTimeout(() => (btn.textContent = "Copy"), 1600);
   };

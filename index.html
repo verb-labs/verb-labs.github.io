@@ -3,67 +3,304 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coase</title>
-<meta name="description" content="Ask. It's done. Coase lets your AI use your browser and your phone.">
+<title>Coase by Verb Labs</title>
+<meta name="description" content="Coase is the action layer for AI. It gives Claude Code eyes, hands, ears and a voice, so it can finish tasks in your browser and over the phone.">
+<meta property="og:title" content="Coase by Verb Labs">
+<meta property="og:description" content="Ask. It's done. Coase gives Claude Code eyes, hands, ears and a voice.">
 <link rel="icon" href="coase.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/familjen-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --ink: #0B0B0F; --muted: #6B7280; --font: Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif; }
+  @font-face { font-family: "Inter"; font-weight: 400 700; font-display: swap; src: url(fonts/inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: "Familjen Grotesk"; font-weight: 600; font-display: swap; src: url(fonts/familjen-grotesk-600-latin.woff2) format("woff2"); }
+
+  :root {
+    --paper: #F4F2EE; --white: #FFFFFF; --ink: #0B0B0F; --text: #3A3A40; --muted: #6E6C67; --line: #E2DED6;
+    --cobalt: #2D3BFF; --coral: #FF6B5B; --marigold: #FFB627; --lime: #A6E22E;
+    --head: "Familjen Grotesk", Inter, ui-sans-serif, system-ui, sans-serif;
+    --body: Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+    --wrap: 1120px;
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
-  main { max-width: 640px; margin: 0 auto; padding: 56px 24px 64px; }
-  h1 { font-weight: 700; font-size: clamp(48px, 10vw, 80px); line-height: 1; letter-spacing: -0.045em; margin: 72px 0 16px; }
-  .lede { font-size: 20px; color: var(--muted); margin: 0; }
-  .parts { list-style: none; padding: 0; margin: 40px 0 44px; }
-  .parts li { display: flex; align-items: center; gap: 16px; padding: 6px 0; }
-  .parts .ico { width: 52px; height: 52px; flex: none; }
-  .parts p { margin: 0; font-size: 17px; color: #374151; }
-  .hint { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
-  .paste { display: flex; border: 1.5px solid var(--ink); border-radius: 12px; overflow: hidden; }
-  .paste code { flex: 1; min-width: 0; padding: 14px 16px; font: 14.5px/1.5 ui-monospace, "SF Mono", Menlo, monospace; white-space: nowrap; overflow-x: auto; }
-  .paste code { display: flex; align-items: center; gap: 10px; }
-  .chrome { width: 20px; height: 20px; flex: none; }
-  .btn { display: flex; align-items: center; border: 0; background: var(--ink); color: #fff; font: 600 15px var(--font); padding: 0 22px; cursor: pointer; text-decoration: none; white-space: nowrap; }
-  .btn[aria-disabled=true] { background: #E5E7EB; color: var(--muted); cursor: default; }
-  .step { display: flex; align-items: center; gap: 10px; margin: 28px 0 10px; font-weight: 600; }
-  .step:first-of-type { margin-top: 0; }
-  .n { width: 22px; height: 22px; border-radius: 7px; background: #F3F4F6; font-size: 12.5px; font-weight: 700; display: grid; place-items: center; }
-  .trust { list-style: none; padding: 0; margin: 36px 0 0; font-size: 14.5px; color: var(--muted); }
-  .trust li { padding: 3px 0 3px 18px; position: relative; }
-  .trust li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: #D1D5DB; }
-  .trust a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: #D1D5DB; }
-  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid #E5E7EB; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+  h1, h2, h3 { font-family: var(--head); font-weight: 600; margin: 0; letter-spacing: -0.02em; }
+  p { margin: 0; }
+
+  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  header.scrolled { border-bottom-color: var(--line); }
+  .nav { display: flex; align-items: center; height: 64px; gap: 32px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 18px var(--head); letter-spacing: -0.01em; }
+  .links { display: flex; gap: 28px; margin-left: 8px; font-size: 14.5px; color: var(--text); }
+  .links a { text-decoration: none; }
+  .links a:hover { color: var(--ink); }
+  .nav .btn { margin-left: auto; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 18px; border-radius: 10px; font: 600 14.5px var(--body); text-decoration: none; cursor: pointer; border: 1px solid var(--ink); white-space: nowrap; transition: background .15s, border-color .15s; }
+  .btn.primary { background: var(--ink); color: var(--white); }
+  .btn.primary:hover { background: #24242b; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--ink); }
+  .nav .btn { height: 36px; padding: 0 14px; font-size: 14px; }
+
+  .hero { padding: 88px 28px 80px; display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--text); border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 5px 12px 5px 9px; }
+  .tag i { width: 8px; height: 8px; border-radius: 2px; background: var(--lime); }
+  .hero h1 { font-size: clamp(52px, 7vw, 84px); line-height: 0.98; letter-spacing: -0.035em; margin: 22px 0; }
+  .hero .sub { font-size: 19px; line-height: 1.55; color: var(--text); max-width: 34ch; }
+  .ctas { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .fine { margin-top: 18px; font-size: 13.5px; color: var(--muted); }
+
+  .flow { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+  .node { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--white); }
+  .node .k { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .node .v { font: 600 17px var(--head); margin-top: 2px; }
+  .wire { height: 26px; margin-left: 32px; border-left: 1.5px dashed #CFCAC0; }
+  .coase { background: var(--paper); border-color: transparent; padding: 18px; }
+  .coase .row { display: flex; align-items: center; justify-content: space-between; }
+  .coase .v { display: flex; align-items: center; gap: 8px; margin: 0; }
+  .parts4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  .part { background: var(--white); border-radius: 10px; padding: 10px 6px 8px; text-align: center; font-size: 12.5px; font-weight: 500; color: var(--text); }
+  .part .ico { width: 44px; height: 44px; margin: 0 auto 4px; }
+  .ends { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .local { font-size: 11.5px; font-weight: 600; color: var(--text); background: var(--white); border-radius: 6px; padding: 3px 8px; }
+
+  section { padding: 96px 0; }
+  section.band { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .head { max-width: 640px; margin-bottom: 52px; }
+  .head h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.08; margin-top: 12px; }
+  .head p { margin-top: 16px; font-size: 17.5px; color: var(--text); }
+
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--line); gap: 1px; }
+  .cap { background: var(--white); padding: 28px 24px 30px; }
+  .cap .ico { width: 64px; height: 64px; margin: -6px 0 14px -6px; }
+  .cap h3 { font-size: 21px; }
+  .cap p { margin-top: 8px; color: var(--text); font-size: 15px; }
+  .asks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .ask { background: var(--paper); border-radius: 999px; padding: 9px 16px; font-size: 15px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .step { border-top: 2px solid var(--ink); padding-top: 22px; }
+  .step .n { font: 600 14px var(--head); color: var(--muted); }
+  .step h3 { font-size: 22px; margin-top: 10px; }
+  .step p { margin-top: 8px; color: var(--text); font-size: 15.5px; }
+
+  .copybar { display: flex; align-items: stretch; background: var(--white); border: 1px solid var(--ink); border-radius: 12px; overflow: hidden; margin-top: 48px; }
+  .copybar code { flex: 1; min-width: 0; padding: 16px 18px; font: 14.5px/1.5 var(--mono); white-space: nowrap; overflow-x: auto; }
+  .copybar button { border: 0; background: var(--ink); color: var(--white); font: 600 14.5px var(--body); padding: 0 26px; cursor: pointer; }
+  .copylabel { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+
+  .dark { background: var(--ink); color: #EDEBE6; }
+  .dark .eyebrow { color: #9C9A94; }
+  .dark h2 { color: #fff; }
+  .dark .head p { color: #C9C6BF; }
+  .trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #26262C; border: 1px solid #26262C; border-radius: 16px; overflow: hidden; }
+  .trust div { background: var(--ink); padding: 28px 26px; }
+  .trust h3 { font-size: 19px; color: #fff; display: flex; align-items: center; gap: 10px; }
+  .trust h3 i { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+  .trust p { margin-top: 8px; color: #B9B6AF; font-size: 15px; }
+  .trust a { color: #fff; text-underline-offset: 3px; }
+
+  .faq { max-width: 780px; }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; padding: 22px 0; font: 600 18px var(--head); display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 400 22px var(--body); color: var(--muted); line-height: 1; }
+  details[open] summary::after { content: "\2212"; }
+  details p { padding: 0 0 22px; color: var(--text); max-width: 64ch; }
+  details code { font: 14px var(--mono); background: var(--white); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+
+  .final { text-align: center; }
+  .final h2 { font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.03em; }
+  .final .copybar { max-width: 680px; margin: 32px auto 0; text-align: left; }
+
+  footer { border-top: 1px solid var(--line); padding: 56px 0 40px; font-size: 14px; color: var(--text); }
+  .fgrid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; }
+  .fgrid h4 { font: 600 13px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+  .fgrid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .fgrid a { text-decoration: none; }
+  .fgrid a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .legal { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 900px) {
+    .links { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 56px; }
+    .grid4 { grid-template-columns: 1fr 1fr; }
+    .steps, .trust { grid-template-columns: 1fr; }
+    .fgrid { grid-template-columns: 1fr 1fr; }
+    section { padding: 72px 0; }
+  }
+  @media (max-width: 520px) {
+    .grid4 { grid-template-columns: 1fr; }
+    .copybar button { padding: 0 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Verb Labs home">
+      <svg width="58" height="13" viewBox="0 0 232 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#2D3BFF"/><circle cx="86" cy="26" r="26" fill="#FF6B5B"/><path d="M146 6 L168 46 L124 46 Z" fill="#FFB627" stroke="#FFB627" stroke-width="8" stroke-linejoin="round"/><path d="M180 52 V26 A26 26 0 0 1 232 26 V52 Z" fill="#A6E22E"/></svg>
+      Verb Labs
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#coase">Coase</a>
+      <a href="#how">How it works</a>
+      <a href="#security">Security</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn primary" href="#get">Get the beta</a>
+  </div>
+</header>
+
 <main>
-  <svg width="30" height="30" viewBox="20 20 160 160" role="img" aria-label="Coase"><path d="M100 20 A80 80 0 1 0 180 100 L100 100 Z" fill="#2B4BFF"/><rect x="112" y="20" width="68" height="68" fill="#FF5B3A"/></svg>
+  <div class="wrap hero">
+    <div>
+      <span class="tag"><i></i>Coase beta for Claude Code</span>
+      <h1>Ask. It's done.</h1>
+      <p class="sub">Coase is the action layer for AI. It gives Claude Code eyes, hands, ears and a voice, so it can finish real tasks in your browser and over the phone.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#get">Get the beta</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <p class="fine">Free during the beta. No account. Runs on your Mac.</p>
+    </div>
 
-  <h1>Ask. It's done.</h1>
-  <p class="lede">Coase lets your AI use your browser and your phone.</p>
+    <div class="flow" role="img" aria-label="Claude Code talks to Coase on your Mac, which works in your Chrome and on phone calls.">
+      <div class="node"><div class="k">You ask</div><div class="v">Claude Code</div></div>
+      <div class="wire"></div>
+      <div class="node coase">
+        <div class="row">
+          <div class="v"><svg width="18" height="18" viewBox="20 20 160 160" aria-hidden="true"><path d="M100 20 A80 80 0 1 0 180 100 L100 100 Z" fill="#2B4BFF"/><rect x="112" y="20" width="68" height="68" fill="#FF5B3A"/></svg>Coase</div>
+          <span class="local">On your Mac</span>
+        </div>
+        <div class="parts4">
+          <div class="part"><div class="ico" data-part="eyes"></div>Eyes</div>
+          <div class="part"><div class="ico" data-part="hands"></div>Hands</div>
+          <div class="part"><div class="ico" data-part="ears"></div>Ears</div>
+          <div class="part"><div class="ico" data-part="voice"></div>Voice</div>
+        </div>
+      </div>
+      <div class="wire"></div>
+      <div class="ends">
+        <div class="node"><div class="k">Works in</div><div class="v">Your Chrome</div></div>
+        <div class="node"><div class="k">And on</div><div class="v">Phone calls</div></div>
+      </div>
+    </div>
+  </div>
 
-  <ul class="parts">
-    <li><div class="ico" data-part="eyes"></div><p><b style="color:#2D3BFF">Eyes.</b> Reads web pages, and looks closer when it needs to.</p></li>
-    <li><div class="ico" data-part="hands"></div><p><b style="color:#FF6B5B">Hands.</b> Clicks, types and fills in forms, like you would.</p></li>
-    <li><div class="ico" data-part="ears"></div><p><b style="color:#5E8F0F">Ears.</b> Hears the other side of a phone call.</p></li>
-    <li><div class="ico" data-part="voice"></div><p><b style="color:#B07800">Voice.</b> Speaks short lines and presses keys on a call.</p></li>
-  </ul>
+  <section class="band" id="coase">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">What Coase does</div>
+        <h2>Your AI can already think. Coase lets it act.</h2>
+        <p>Claude Code is the brain. Coase is the body: four parts that let it use the web and the phone the way you do.</p>
+      </div>
+      <div class="grid4">
+        <div class="cap"><div class="ico" data-part="eyes"></div><h3>Eyes</h3><p>Reads any web page, and takes a closer look at the screen when the text alone isn't enough.</p></div>
+        <div class="cap"><div class="ico" data-part="hands"></div><h3>Hands</h3><p>Clicks, types, scrolls and fills in forms in your own Chrome, with the sign-ins you already have.</p></div>
+        <div class="cap"><div class="ico" data-part="ears"></div><h3>Ears</h3><p>Listens on phone calls and writes down what the other side says, as they say it.</p></div>
+        <div class="cap"><div class="ico" data-part="voice"></div><h3>Voice</h3><p>Speaks on calls and presses keypad buttons to get through phone menus.</p></div>
+      </div>
+      <div class="asks" aria-label="Examples of requests">
+        <span class="ask">"Book a table for four on Friday at 7."</span>
+        <span class="ask">"Start a return for the shoes I ordered last week."</span>
+        <span class="ask">"Call the cable company and wait on hold for me."</span>
+        <span class="ask">"Find the cheapest flight to Chicago next weekend."</span>
+      </div>
+    </div>
+  </section>
 
-  <div class="step"><span class="what">Paste this into your AI</span></div>
-  <div class="paste"><code id="line">Set up Coase for me</code><button id="copy" class="btn">Copy</button></div>
-  <p class="hint">It downloads Coase and walks you through the one click in Chrome. Beta, for Macs with Apple chips.</p>
+  <section id="how">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">How it works</div>
+        <h2>Set up in a few minutes.</h2>
+        <p>Claude Code does the setup for you. You do one step in Chrome.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><h3>Paste one line into Claude Code.</h3><p>It reads the setup steps, installs Coase on your Mac and connects to it. Nothing else to install.</p></div>
+        <div class="step"><div class="n">02</div><h3>Add Coase to Chrome.</h3><p>Claude Code opens Chrome's extensions page and copies the folder for you. Click Load unpacked and paste.</p></div>
+        <div class="step"><div class="n">03</div><h3>Ask.</h3><p>Restart Claude Code and ask for what you need. Every step happens in a Chrome tab you can watch.</p></div>
+      </div>
+      <div class="copybar" data-copyline><code>Set up Coase for me</code><button type="button">Copy</button></div>
+      <p class="copylabel">Paste this into Claude Code.</p>
+    </div>
+  </section>
 
-  <ul class="trust">
-    <li>Runs on your computer. Your pages and calls stay with you.</li>
-    <li>Works in your own Chrome, so you can watch every step.</li>
-    <li>Never pays for or sends anything you didn&#39;t ask for.</li>
-    <li>No account. <a href="setup.md">See exactly what setup does.</a></li>
-  </ul>
+  <section class="dark" id="security">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">Security and control</div>
+        <h2>Your computer, your Chrome, your call.</h2>
+        <p>Coase is built so you stay in charge of what your AI does and where your data goes.</p>
+      </div>
+      <div class="trust">
+        <div><h3><i style="background:var(--cobalt)"></i>Runs on your Mac</h3><p>Coase is a program on your computer. Verb Labs runs no server in between, and never receives your pages, calls or data.</p></div>
+        <div><h3><i style="background:var(--coral)"></i>Your own sign-ins</h3><p>Coase works in the Chrome you already use, so there are no new accounts to create and no passwords to hand over.</p></div>
+        <div><h3><i style="background:var(--marigold)"></i>You approve what matters</h3><p>It never pays for or sends anything you didn't ask for.</p></div>
+        <div><h3><i style="background:var(--lime)"></i>Speech stays local</h3><p>Hearing and speaking run on your computer by default. Cloud transcription is used only if you turn it on with your own key.</p></div>
+        <div><h3><i style="background:#fff"></i>Verified downloads</h3><p>Every release is published with a checksum, and the installer refuses a download that doesn't match it.</p></div>
+        <div><h3><i style="background:#6E6C67"></i>Private reporting</h3><p>Found a security issue? <a href="https://github.com/verb-labs/verb-labs.github.io/security/advisories/new">Report it privately</a> and we'll reply there.</p></div>
+      </div>
+    </div>
+  </section>
 
-  <footer>
-    <svg width="46" height="10" viewBox="0 0 232 52" role="img" aria-label="Verb Labs"><rect x="0" y="0" width="52" height="52" rx="10" fill="#2D3BFF"/><circle cx="86" cy="26" r="26" fill="#FF6B5B"/><path d="M146 6 L168 46 L124 46 Z" fill="#FFB627" stroke="#FFB627" stroke-width="8" stroke-linejoin="round"/><path d="M180 52 V26 A26 26 0 0 1 232 26 V52 Z" fill="#A6E22E"/></svg>
-    <span>Made by Verb Labs.</span>
-  </footer>
+  <section id="faq">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">FAQ</div>
+        <h2>Questions</h2>
+      </div>
+      <div class="faq">
+        <details><summary>What do I need?</summary><p>A Mac with an Apple chip, Google Chrome, and Claude Code. Phone calls also need a Google Voice number signed in to the same Chrome.</p></details>
+        <details><summary>Does it work with other AI agents?</summary><p>Not yet. During the beta, Coase supports Claude Code only.</p></details>
+        <details><summary>Where does my data go?</summary><p>Coase runs on your computer and sends nothing to Verb Labs. When Claude Code reads a page through Coase, that page goes to Anthropic, the same as anything else you share with Claude Code.</p></details>
+        <details><summary>Why isn't it in the Chrome Web Store?</summary><p>Not yet. During the beta you add the extension yourself with Load unpacked. Claude Code walks you through it.</p></details>
+        <details><summary>How do I update or remove it?</summary><p>To update, paste the same line into Claude Code again. To remove it, run <code>claude mcp remove coase</code>, remove Coase on Chrome's extensions page, and delete the <code>~/.coase</code> folder.</p></details>
+        <details><summary>What does setup actually do?</summary><p>You can read every step before you run it: <a href="setup.md">the setup steps</a> and <a href="install.sh">the install script</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band final" id="get">
+    <div class="wrap">
+      <h2>Ask. It's done.</h2>
+      <div class="copybar" data-copyline><code>Set up Coase for me</code><button type="button">Copy</button></div>
+      <p class="copylabel">Paste this into Claude Code. Beta for Macs with Apple chips. <a href="https://github.com/verb-labs/verb-labs.github.io/releases/latest">Release notes</a></p>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#" aria-label="Verb Labs home">
+          <svg width="58" height="13" viewBox="0 0 232 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#2D3BFF"/><circle cx="86" cy="26" r="26" fill="#FF6B5B"/><path d="M146 6 L168 46 L124 46 Z" fill="#FFB627" stroke="#FFB627" stroke-width="8" stroke-linejoin="round"/><path d="M180 52 V26 A26 26 0 0 1 232 26 V52 Z" fill="#A6E22E"/></svg>
+          Verb Labs
+        </a>
+        <p style="margin-top:12px;color:var(--muted)">The action layer for AI.</p>
+      </div>
+      <div><h4>Coase</h4><ul><li><a href="#coase">Overview</a></li><li><a href="#how">How it works</a></li><li><a href="#security">Security</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="setup.md">Setup steps</a></li><li><a href="https://github.com/verb-labs/verb-labs.github.io/releases">Releases</a></li><li><a href="https://github.com/verb-labs">GitHub</a></li></ul></div>
+      <div><h4>Trust</h4><ul><li><a href="#security">Security</a></li><li><a href="https://github.com/verb-labs/verb-labs.github.io/security/advisories/new">Report an issue</a></li></ul></div>
+    </div>
+    <div class="legal"><span>&copy; 2026 Verb Labs</span><span>Coase is in beta.</span></div>
+  </div>
+</footer>
+
+<script>
+  const h = document.querySelector("header");
+  addEventListener("scroll", () => h.classList.toggle("scrolled", scrollY > 8), { passive: true });
+</script>
 <script type="module" src="site.js"></script>
 </body>
 </html>
