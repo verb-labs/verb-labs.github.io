@@ -87,7 +87,7 @@
   .rows a { text-underline-offset: 3px; }
 
   /* FAQ */
-  .faq { padding: 0 0 clamp(96px, 12vw, 160px); }
+  .faq { padding: clamp(96px, 12vw, 160px) 0; }
   details { border-bottom: 1px solid var(--line); }
   summary { list-style: none; cursor: pointer; padding: 22px 0; font: 600 17px var(--body); display: flex; justify-content: space-between; gap: 16px; }
   summary::-webkit-details-marker { display: none; }
@@ -131,7 +131,6 @@
     <nav aria-label="Sections">
       <a href="#coase">Coase</a>
       <a href="#setup">Setup</a>
-      <a href="#security">Security</a>
       <a href="#faq">FAQ</a>
       <a class="btn" href="#setup">Get the beta</a>
     </nav>
@@ -180,23 +179,6 @@
     </div>
   </section>
 
-  <section class="trust" id="security">
-    <div class="wrap two">
-      <div class="sticky">
-        <div class="label">Security</div>
-        <h2>Built to stay on your side.</h2>
-        <p>You decide what your AI does and where your data goes.</p>
-      </div>
-      <div class="rows">
-        <div><h3>Runs on your Mac</h3><p>Coase is a program on your computer. Verb Labs runs no server in between and never receives your pages, calls or data.</p></div>
-        <div><h3>Your own sign-ins</h3><p>It works in the Chrome you already use, so there are no new accounts to make and no passwords to hand over.</p></div>
-        <div><h3>Nothing you didn't ask for</h3><p>It never pays for or sends anything you didn't ask for, and you can watch every step.</p></div>
-        <div><h3>Speech stays local</h3><p>Hearing and speaking run on your computer by default. Cloud transcription is used only if you turn it on with your own key.</p></div>
-        <div><h3>Verified downloads</h3><p>Each release ships with a checksum, and the installer refuses a download that doesn't match.</p></div>
-        <div><h3>Private reporting</h3><p>Found a security issue? <a href="https://github.com/verb-labs/verb-labs.github.io/security/advisories/new">Report it privately</a>.</p></div>
-      </div>
-    </div>
-  </section>
 
   <section class="faq" id="faq">
     <div class="wrap two">
