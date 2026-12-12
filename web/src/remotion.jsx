@@ -2,7 +2,6 @@
 // The parts are the same drawings as the architecture page, smaller: the agent is the brain; Coase gives it
 // eyes and hands on a page, ears and a voice on a call.
 import React from "react";
-import { createRoot } from "react-dom/client";
 import { Ear as LucideEar, Eye as LucideEye, Hand as LucideHand, Speech as LucideSpeech } from "lucide-react";
 import { Player } from "@remotion/player";
 import { AbsoluteFill, useCurrentFrame, interpolate, Easing } from "remotion";
@@ -288,27 +287,6 @@ function Film() {
   );
 }
 
-const filmEl = document.getElementById("film");
-if (filmEl) createRoot(filmEl).render(
-  <Player component={Film} durationInFrames={FILM} fps={30} compositionWidth={FW} compositionHeight={FH}
-    style={{ width: "100%", aspectRatio: `${FW} / ${FH}` }} autoPlay loop controls={false} clickToPlay={false}
-    doubleClickToFullscreen={false} spaceKeyToPlayOrPause={false} acknowledgeRemotionLicense />,
-);
 
-for (const el of document.querySelectorAll("[data-part]")) createRoot(el).render(
-  <Player component={PartIcon} inputProps={{ part: el.dataset.part }} durationInFrames={CYCLE} fps={30} compositionWidth={BOX} compositionHeight={BOX}
-    style={{ width: "100%", height: "100%" }} autoPlay loop controls={false} clickToPlay={false} doubleClickToFullscreen={false}
-    spaceKeyToPlayOrPause={false} acknowledgeRemotionLicense />,
-);
 
-// The one line people paste into their agent. It points at this site's setup file, wherever the site is served.
-const setupLine = `Set up Coase for me: ${new URL("setup.md", location.href).href}`;
-for (const bar of document.querySelectorAll("[data-copyline]")) {
-  const code = bar.querySelector("code"), btn = bar.querySelector("button");
-  code.textContent = setupLine;
-  btn.onclick = async () => {
-    await navigator.clipboard.writeText(setupLine);
-    btn.textContent = "Copied";
-    setTimeout(() => (btn.textContent = "Copy"), 1600);
-  };
-}
+export { Film, PartIcon, FW, FH, FILM, CYCLE, BOX };

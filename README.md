@@ -2,9 +2,8 @@
 
 The Coase website, and the Coase beta downloads (in Releases).
 
-- `index.html`: the page. Fonts (Familjen Grotesk, Inter; SIL Open Font License) are self-hosted in `fonts/`. Its animation is drawn in code with Remotion: edit `src/site.jsx`, then run `npm install && npm run build` in `src/` (writes `site.js`).
-- `setup.md`: the steps a person's AI agent follows to set Coase up.
-- `install.sh`: installs the Coase program from the latest release, after checking its checksum.
+- `web/`: the site's source (Vite, React, Tailwind, Aceternity UI components, and Remotion for the animations drawn in code). Run `npm install && npm run build` in `web/`; it builds into this folder, which GitHub Pages serves.
+- `web/public/`: copied as is on build: `setup.md` (the steps Claude Code follows to set Coase up), `install.sh` (installs the Coase program from the latest release after checking its checksum), and the fonts (Familjen Grotesk and Inter, SIL Open Font License).
 
 Security issues: please report them privately through this repository's Security tab.
 
