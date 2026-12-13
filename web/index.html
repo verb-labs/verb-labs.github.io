@@ -3,38 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coase</title>
+<title>Introducing Coase</title>
 <meta name="description" content="Coase lets Claude Code use your browser and your phone.">
-<meta property="og:title" content="Coase">
+<meta property="og:title" content="Introducing Coase">
 <meta property="og:description" content="Ask. It's done. Coase lets Claude Code use your browser and your phone.">
-<link rel="icon" href="/coase.svg" type="image/svg+xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 </head>
 <body>
+<header class="bar">
+  <a class="name" href="/"><img src="/coase.svg" width="20" height="20" alt="">Coase</a>
+  <nav>
+    <a href="https://github.com/verb-labs/verb-labs.github.io/releases">Releases</a>
+    <a href="https://github.com/verb-labs">GitHub</a>
+    <a class="pill small" href="#start">Get Coase</a>
+  </nav>
+</header>
+
 <main>
-  <div class="name"><img src="/coase.svg" width="22" height="22" alt="">Coase</div>
+  <div class="head">
+    <p class="meta"><time datetime="2026-12-13">December 13, 2026</time><span>Product</span></p>
+    <h1>Introducing Coase</h1>
+    <p class="dek">Ask. It's done. Coase lets Claude Code use your browser and your phone.</p>
+    <div class="actions">
+      <button class="pill" type="button" data-copy>Copy the setup line</button>
+      <a class="more" href="/setup.md">Read the setup steps</a>
+    </div>
+  </div>
 
-  <h1>Ask. It's done.</h1>
-  <p class="lede">Coase lets Claude Code use your browser and your phone. You ask for something, and it does it in your own Chrome while you watch.</p>
+  <div class="stage">
+    <div class="film" id="film" role="img" aria-label="Someone asks Claude Code to book a table for four on Friday at 7. Coase opens the restaurant's page in Chrome, picks the party size, date and time, and reserves. Claude Code says it's done."></div>
+  </div>
 
-  <div class="copy"><code id="line">Set up Coase for me: https://verb-labs.github.io/setup.md</code><button id="copy" type="button">Copy</button></div>
-  <p class="note">Paste this into Claude Code. It installs Coase and shows you the one step to do in Chrome.</p>
+  <div class="text">
+    <p>Today we're releasing Coase as a free beta. You ask Claude Code for something, like a table for four on Friday, and it does it in your own Chrome while you watch.</p>
+    <p>Coase works in the browser you already use, with the accounts you're already signed in to. It stops for your OK before it buys anything, and leaves passwords and codes to you.</p>
 
-  <div class="film" id="film" role="img" aria-label="Someone asks Claude Code to book a table for four on Friday at 7. Coase opens the restaurant's page in Chrome, picks the party size, date and time, and reserves. Claude Code says it's done."></div>
+    <h2>Eyes, hands, ears and a voice</h2>
+    <p>Claude Code does the thinking. Coase gives it a way to act.</p>
+  </div>
 
-  <h2>What it gives Claude Code</h2>
   <ul class="parts">
-    <li><div data-part="eyes"></div><b>Eyes</b><span>Reads the page, and looks at the screen when it needs to.</span></li>
-    <li><div data-part="hands"></div><b>Hands</b><span>Clicks, types and fills in forms.</span></li>
-    <li><div data-part="ears"></div><b>Ears</b><span>Hears the other side of a phone call.</span></li>
-    <li><div data-part="voice"></div><b>Voice</b><span>Speaks on the call and presses keys in phone menus.</span></li>
+    <li><div class="tile eyes"><div data-part="eyes"></div></div><b>Eyes</b><span>Reads the page, and looks at the screen when it needs to.</span></li>
+    <li><div class="tile hands"><div data-part="hands"></div></div><b>Hands</b><span>Clicks, types and fills in forms.</span></li>
+    <li><div class="tile ears"><div data-part="ears"></div></div><b>Ears</b><span>Hears the other side of a phone call.</span></li>
+    <li><div class="tile voice"><div data-part="voice"></div></div><b>Voice</b><span>Speaks on the call and presses keys in phone menus.</span></li>
   </ul>
 
-  <h2>What you need</h2>
-  <p class="plain">A Mac with an Apple chip, Chrome, and Claude Code. For phone calls, a Google Voice number too. Coase is a free beta.</p>
+  <div class="text">
+    <h2>Where your data goes</h2>
+    <p>Coase runs on your Mac and sends nothing to us. Pages Claude Code reads go to Anthropic, like anything else you share with it. You can read <a href="/setup.md">the setup steps</a> and <a href="/install.sh">the install script</a> before you run them.</p>
 
-  <h2>Where your data goes</h2>
-  <p class="plain">Coase runs on your Mac and sends nothing to us. Pages Claude Code reads go to Anthropic, like anything else you share with it. You can read <a href="/setup.md">the setup steps</a> and <a href="/install.sh">the install script</a> before you run them.</p>
+    <h2>Availability</h2>
+    <p>You need a Mac with an Apple chip, Chrome, and Claude Code. For phone calls, you also need a Google Voice number.</p>
+
+    <h2 id="start">Get started</h2>
+    <p>Paste this into Claude Code. It installs Coase and shows you the one step to do in Chrome.</p>
+    <div class="copy"><code id="line">Set up Coase for me: https://verb-labs.github.io/setup.md</code><button class="pill small" type="button" data-copy>Copy</button></div>
+  </div>
 </main>
+
 <footer>
   <span class="made"><svg width="52" height="12" viewBox="0 0 232 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#2D3BFF"/><circle cx="86" cy="26" r="26" fill="#FF6B5B"/><path d="M146 6 L168 46 L124 46 Z" fill="#FFB627" stroke="#FFB627" stroke-width="8" stroke-linejoin="round"/><path d="M180 52 V26 A26 26 0 0 1 232 26 V52 Z" fill="#A6E22E"/></svg>Made by Verb Labs</span>
   <a href="https://github.com/verb-labs/verb-labs.github.io/releases">Releases</a>

@@ -158,7 +158,7 @@ function cursorAt(f) {
 }
 
 const CoaseMark = ({ size }) => (
-  <svg width={size} height={size} viewBox="20 20 160 160"><path d="M100 20 A80 80 0 1 0 180 100 L100 100 Z" fill="#2B4BFF" /><rect x="112" y="20" width="68" height="68" fill="#FF5B3A" /></svg>
+  <svg width={size} height={size} viewBox="11 16 216 216"><g fill="none" strokeWidth="48" strokeLinecap="round"><path d="M170.5 52.8A84 84 0 0 0 46.6 96.7" stroke="#2D3BFF" /><path d="M48.7 156.8A84 84 0 0 0 195.6 171" stroke="#FF6B5B" /></g><rect x="108" y="96" width="22" height="52" rx="11" fill="#0B0D12" /><rect x="147" y="96" width="22" height="52" rx="11" fill="#0B0D12" /></svg>
 );
 
 function Chrome({ f }) {
@@ -200,7 +200,7 @@ function Chrome({ f }) {
         <div style={{ flex: 1, height: 28, borderRadius: 14, background: "#F1F3F4", display: "flex", alignItems: "center", padding: "0 14px", fontSize: 13, color: opened ? "#202124" : "#80868B" }}>{opened ? "bistronove.com/reservations" : "Search Google or type a URL"}</div>
         <div style={{ position: "relative", width: 22, height: 22, display: "grid", placeItems: "center" }}>
           <CoaseMark size={16} />
-          {attached && <div style={{ position: "absolute", right: -6, bottom: -4, minWidth: 14, height: 12, borderRadius: 6, background: "#2B4BFF", color: "#fff", fontSize: 8, fontWeight: 700, display: "grid", placeItems: "center", padding: "0 3px" }}>ON</div>}
+          {attached && <div style={{ position: "absolute", right: -6, bottom: -4, minWidth: 14, height: 12, borderRadius: 6, background: "#2D3BFF", color: "#fff", fontSize: 8, fontWeight: 700, display: "grid", placeItems: "center", padding: "0 3px" }}>ON</div>}
         </div>
       </div>
       {/* Chrome's own bar while an extension drives the tab */}
