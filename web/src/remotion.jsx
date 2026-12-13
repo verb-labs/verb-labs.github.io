@@ -107,19 +107,19 @@ function PartIcon({ part, onColor = false }) {
     const rot = live ? Math.sin(c / 4) * 10 : 0;
     body = <g>
       <circle cx={cx} cy={cy} r={S} fill={shape(C.hands)} />
-      <g transform={`rotate(${rot} ${cx} ${cy + 10})`}><LucideHand x={cx - S * 0.55} y={cy - S * 0.55} width={S * 1.1} height={S * 1.1} color={glyph(C.hands)} strokeWidth={2.4} /></g>
+      <g transform={`rotate(${rot} ${cx} ${cy + 10})`}><LucideHand x={cx - S * 0.55} y={cy - S * 0.55} width={S * 1.1} height={S * 1.1} color={glyph(C.hands)} strokeWidth={1.6} /></g>
     </g>;
   } else if (part === "ears") {
     body = <g>
       <Arcs cx={cx} cy={cy + 4} s={S} on={live} t={c} side={-1} color={wave(C.ears)} />
       <path d={`M ${cx - S} ${cy + S} V ${cy} A ${S} ${S} 0 0 1 ${cx + S} ${cy} V ${cy + S} Z`} fill={shape(C.earsFill)} />
-      <LucideEar x={cx - S * 0.5} y={cy - S * 0.42} width={S} height={S} color={glyph(C.ears)} strokeWidth={2.5} />
+      <LucideEar x={cx - S * 0.5} y={cy - S * 0.42} width={S} height={S} color={glyph(C.ears)} strokeWidth={1.6} />
     </g>;
   } else {
     body = <g>
       <Arcs cx={cx} cy={cy + 6} s={S} on={live} t={c} side={1} color={wave(C.voice)} />
       <path d={`M ${cx} ${cy - S * 0.95} L ${cx + S * 1.02} ${cy + S * 0.86} L ${cx - S * 1.02} ${cy + S * 0.86} Z`} fill={shape(C.voiceFill)} stroke={shape(C.voiceFill)} strokeWidth={S * 0.3} strokeLinejoin="round" />
-      <LucideSpeech x={cx - S * 0.4} y={cy - S * 0.22} width={S * 0.8} height={S * 0.8} color={glyph(C.voice)} strokeWidth={2.6} />
+      <LucideSpeech x={cx - S * 0.4} y={cy - S * 0.22} width={S * 0.8} height={S * 0.8} color={glyph(C.voice)} strokeWidth={1.6} />
     </g>;
   }
   return <AbsoluteFill style={{ background: "transparent" }}><svg viewBox={`0 0 ${BOX} ${BOX}`} width="100%" height="100%">{body}</svg></AbsoluteFill>;

@@ -105,10 +105,10 @@ function Demo() {
 
 // Each tile is its part's own brand color. Text is white on cobalt and ink on the others (brand kit rule).
 const PARTS = [
-  { part: "eyes", title: "Eyes", text: "Reads any page, and looks closer at the screen when the text isn't enough.", bg: "bg-cobalt", fg: "text-white", sub: "text-white/80", span: "md:col-span-2" },
-  { part: "hands", title: "Hands", text: "Clicks, types and fills in forms, with the sign-ins you already have.", bg: "bg-coral", fg: "text-ink", sub: "text-ink/75", span: "" },
-  { part: "ears", title: "Ears", text: "Hears the other side of a phone call as they speak.", bg: "bg-lime", fg: "text-ink", sub: "text-ink/75", span: "" },
-  { part: "voice", title: "Voice", text: "Speaks on calls and presses keys to get through phone menus.", bg: "bg-marigold", fg: "text-ink", sub: "text-ink/75", span: "md:col-span-2" },
+  { part: "eyes", title: "Eyes", text: "Reads any page, and looks closer at the screen when the text isn't enough.", bg: "bg-cobalt", fg: "text-white", sub: "text-white/85", span: "md:col-span-2" },
+  { part: "hands", title: "Hands", text: "Clicks, types and fills in forms, with the sign-ins you already have.", bg: "bg-coral", fg: "text-white", sub: "text-white/85", span: "" },
+  { part: "ears", title: "Ears", text: "Hears the other side of a phone call as they speak.", bg: "bg-lime", fg: "text-white", sub: "text-white/85", span: "" },
+  { part: "voice", title: "Voice", text: "Speaks on calls and presses keys to get through phone menus.", bg: "bg-marigold", fg: "text-white", sub: "text-white/85", span: "md:col-span-2" },
 ];
 
 function Parts() {
