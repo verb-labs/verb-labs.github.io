@@ -117,7 +117,7 @@ function Chrome({ f }) {
       </div>
 
       {/* The page */}
-      <div style={abs(0, pageTop, FW, FH - pageTop, { background: opened ? "#FBF8F4" : "#fff", overflow: "hidden" })}>
+      <div style={abs(0, pageTop, FW, FH - pageTop, { background: "#fff", overflow: "hidden" })}>
         {!opened ? <Inbox /> : <div style={{ opacity: loaded }}><Bistro f={f} /></div>}
       </div>
     </div>
@@ -148,9 +148,9 @@ function Bistro({ f }) {
   const ring = (c) => f >= c && f < c + 16;
   const sel = (x, label, value, c) => (
     <div style={abs(x, 0, 220, 66)}>
-      <div style={{ fontSize: 12, fontWeight: 600, color: "#7A6F66", marginBottom: 6 }}>{label}</div>
-      <div style={{ height: 46, borderRadius: 10, border: `1.5px solid ${ring(c) ? WINE : "#E2D9CF"}`, boxShadow: ring(c) ? `0 0 0 4px ${WINE}1A` : "none", background: "#fff", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 14px", fontSize: 15, fontWeight: 500, color: "#221A16" }}>
-        {value}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7A6F66" strokeWidth="2.2" strokeLinecap="round"><path d="M6 9l6 6 6-6" /></svg>
+      <div style={{ fontSize: 12, fontWeight: 600, color: "#6B7280", marginBottom: 6 }}>{label}</div>
+      <div style={{ height: 46, borderRadius: 10, border: `1.5px solid ${ring(c) ? WINE : "#DADCE2"}`, boxShadow: ring(c) ? `0 0 0 4px ${WINE}1A` : "none", background: "#fff", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 14px", fontSize: 15, fontWeight: 500, color: "#221A16" }}>
+        {value}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" strokeWidth="2.2" strokeLinecap="round"><path d="M6 9l6 6 6-6" /></svg>
       </div>
     </div>
   );
@@ -158,43 +158,35 @@ function Bistro({ f }) {
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: UI, color: "#221A16" }}>
       {/* Site header */}
-      <div style={abs(0, 0, FW, 64, { borderBottom: "1px solid #EDE5DB", display: "flex", alignItems: "center", padding: "0 40px", gap: 30, fontSize: 14, color: "#5C524B" })}>
+      <div style={abs(0, 0, FW, 64, { borderBottom: "1px solid #E5E7EB", display: "flex", alignItems: "center", padding: "0 40px", gap: 30, fontSize: 14, color: "#4B5563" })}>
         <span style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 24, color: WINE, marginRight: "auto" }}>Bistro Nove</span>
         <span>Menu</span><span>Private dining</span><span>Gift cards</span>
         <span style={{ background: WINE, color: "#fff", borderRadius: 18, padding: "7px 16px", fontWeight: 600, fontSize: 13 }}>Reserve</span>
       </div>
-      {/* Photo-style panel */}
-      <div style={abs(40, 96, 640, 540, { borderRadius: 18, overflow: "hidden", background: "radial-gradient(120% 90% at 30% 20%, #F2B36B 0%, #C9643A 32%, #6E1F2B 68%, #2B0E12 100%)" })}>
-        <div style={abs(0, 0, 640, 540, { background: "radial-gradient(40% 30% at 70% 35%, rgba(255,226,170,.55), transparent 70%), radial-gradient(30% 22% at 22% 62%, rgba(255,200,120,.35), transparent 70%)" })} />
-        <div style={abs(36, 420, 560, 100, { color: "#FFF5EA" })}>
-          <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 40, lineHeight: 1.05 }}>Seasonal Italian,</div>
-          <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 40, lineHeight: 1.05, opacity: 0.85 }}>since 1998.</div>
-        </div>
-      </div>
       {/* Booking card */}
-      <div style={abs(CARD.x, 96, CARD.w, 540, { background: "#fff", borderRadius: 18, border: "1px solid #EDE5DB", boxShadow: "0 1px 2px rgba(34,26,22,.04), 0 20px 40px -24px rgba(34,26,22,.25)" })}>
+      <div style={abs(CARD.x, 96, CARD.w, 424, { background: "#fff", borderRadius: 18, border: "1px solid #E5E7EB", boxShadow: "0 1px 2px rgba(34,26,22,.04), 0 20px 40px -24px rgba(34,26,22,.25)" })}>
         {!booked ? <div style={abs(24, 26, 452, 500)}>
           <div style={{ fontFamily: HEAD, fontSize: 28, fontWeight: 600, letterSpacing: "-0.02em" }}>Reserve a table</div>
-          <div style={{ fontSize: 14, color: "#7A6F66", marginTop: 4 }}>Bistro Nove · 14 Carmine Street</div>
+          <div style={{ fontSize: 14, color: "#6B7280", marginTop: 4 }}>Bistro Nove · 14 Carmine Street</div>
           <div style={abs(0, 96, 452, 66)}>{sel(0, "Party size", party, T.party[1])}{sel(232, "Date", date, T.date[1])}</div>
-          <div style={abs(0, 186, 452, 20, { fontSize: 12, fontWeight: 600, color: "#7A6F66" })}>Available times</div>
+          <div style={abs(0, 186, 452, 20, { fontSize: 12, fontWeight: 600, color: "#6B7280" })}>Available times</div>
           {["6:00", "6:30", "7:00", "7:30", "8:00"].map((t, i) => {
             const on = picked && t === "7:00";
-            return <div key={t} style={abs(i * 92, 210, 82, 42, { borderRadius: 10, border: `1.5px solid ${on ? WINE : "#E2D9CF"}`, background: on ? WINE : "#fff", color: on ? "#fff" : "#221A16", display: "grid", placeItems: "center", fontSize: 14.5, fontWeight: 600 })}>{t} PM</div>;
+            return <div key={t} style={abs(i * 92, 210, 82, 42, { borderRadius: 10, border: `1.5px solid ${on ? WINE : "#DADCE2"}`, background: on ? WINE : "#fff", color: on ? "#fff" : "#221A16", display: "grid", placeItems: "center", fontSize: 14.5, fontWeight: 600 })}>{t} PM</div>;
           })}
           <div style={abs(0, 284, 452, 50, { borderRadius: 12, background: WINE, color: "#fff", display: "grid", placeItems: "center", fontSize: 15.5, fontWeight: 600, transform: ring(T.reserve[1]) ? "scale(.98)" : "none" })}>Reserve</div>
-          <div style={abs(0, 348, 452, 40, { fontSize: 12.5, color: "#8A8079", textAlign: "center" })}>Free cancellation up to 2 hours before your table.</div>
+          <div style={abs(0, 348, 452, 40, { fontSize: 12.5, color: "#6B7280", textAlign: "center" })}>Free cancellation up to 2 hours before your table.</div>
         </div> : <div style={abs(24, 26, 452, 500, { opacity: bookedIn, transform: `translateY(${(1 - bookedIn) * 10}px)` })}>
           <div style={{ width: 52, height: 52, borderRadius: 26, background: "#E8F5E4", display: "grid", placeItems: "center" }}>
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
           </div>
           <div style={{ fontFamily: HEAD, fontSize: 30, fontWeight: 600, letterSpacing: "-0.02em", marginTop: 22 }}>You're booked.</div>
-          <div style={{ marginTop: 18, border: "1px solid #EDE5DB", borderRadius: 12 }}>
+          <div style={{ marginTop: 18, border: "1px solid #E5E7EB", borderRadius: 12 }}>
             {[["Party", "4 people"], ["Date", "Friday, Dec 18"], ["Time", "7:00 PM"], ["Confirmation", "BN-4821"]].map(([k, v], i) => (
-              <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "12px 16px", borderTop: i ? "1px solid #F1EBE3" : "none", fontSize: 14.5 }}><span style={{ color: "#7A6F66" }}>{k}</span><span style={{ fontWeight: 600 }}>{v}</span></div>
+              <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "12px 16px", borderTop: i ? "1px solid #EEEFF2" : "none", fontSize: 14.5 }}><span style={{ color: "#6B7280" }}>{k}</span><span style={{ fontWeight: 600 }}>{v}</span></div>
             ))}
           </div>
-          <div style={{ fontSize: 13.5, color: "#7A6F66", marginTop: 16 }}>We sent the details to your email.</div>
+          <div style={{ fontSize: 13.5, color: "#6B7280", marginTop: 16 }}>We sent the details to your email.</div>
         </div>}
       </div>
       {/* The eyes reading the page */}
@@ -204,7 +196,7 @@ function Bistro({ f }) {
 }
 
 // ---------------------------------------------------------------- Claude Code
-const TERM = { x: 40, y: 236, w: 500, h: 500 };
+const TERM = { x: 60, y: 224, w: 500, h: 500 };
 function Terminal({ f }) {
   const items = [];
   const spinner = "✶✷✸✹✺✹✸✷"[Math.floor(f / 3) % 8];
@@ -224,7 +216,7 @@ function Terminal({ f }) {
   call("date", T.date, "act", 'select: "Date", "Fri, Dec 18"', "Date is Fri, Dec 18");
   call("time", T.time, "act", 'click: "7:00 PM"', "7:00 PM selected");
   call("reserve", T.reserve, "act", 'click: "Reserve"', "Page says: You're booked. BN-4821");
-  call("finish", [T.finish[0], 0, T.finish[1]], "finish", "", "Closed the tab group");
+  call("finish", [T.finish[0], 0, T.finish[1]], "finish", "", "The booking is confirmed");
   if (f >= T.reply[0]) {
     const n = Math.floor(interpolate(f, T.reply, [0, REPLY.length], clamp));
     items.push(<div key="reply" style={{ marginTop: 12, display: "flex", gap: 8 }}><span style={{ color: "#F2F2F2" }}>⏺</span><span style={{ color: "#F2F2F2" }}>{REPLY.slice(0, n)}</span></div>);
