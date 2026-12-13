@@ -10,8 +10,10 @@ export const ContainerScroll = ({
   children: React.ReactNode;
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  // Flat by the time the card's center reaches the middle of the screen, not after it has scrolled half away.
   const { scrollYProgress } = useScroll({
     target: containerRef,
+    offset: ["start end", "center center"],
   });
   const [isMobile, setIsMobile] = React.useState(false);
 
@@ -32,15 +34,15 @@ export const ContainerScroll = ({
 
   const rotate = useTransform(scrollYProgress, [0, 1], [20, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], scaleDimensions());
-  const translate = useTransform(scrollYProgress, [0, 1], [0, -100]);
+  const translate = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
   return (
     <div
-      className="h-[46rem] md:h-[68rem] flex items-center justify-center relative p-2 md:p-20"
+      className="flex items-center justify-center relative p-2 md:px-20 md:py-6"
       ref={containerRef}
     >
       <div
-        className="py-10 md:py-40 w-full relative"
+        className="py-6 md:py-10 w-full relative"
         style={{
           perspective: "1000px",
         }}

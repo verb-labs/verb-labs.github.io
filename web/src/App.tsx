@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { Player } from "@remotion/player";
 // @ts-expect-error: plain JSX module
-import { Film, PartIcon, FW, FH, FILM, CYCLE, BOX } from "./remotion";
+import { PartIcon, CYCLE, BOX } from "./remotion";
+// @ts-expect-error: plain JSX module
+import { Film, FW, FH, FILM } from "./film";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import { HeroHighlight } from "@/components/ui/hero-highlight";
 import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
@@ -19,8 +21,8 @@ const VerbLabsMark = () => (
   <svg width="58" height="13" viewBox="0 0 232 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#2D3BFF" /><circle cx="86" cy="26" r="26" fill="#FF6B5B" /><path d="M146 6 L168 46 L124 46 Z" fill="#FFB627" stroke="#FFB627" strokeWidth="8" strokeLinejoin="round" /><path d="M180 52 V26 A26 26 0 0 1 232 26 V52 Z" fill="#A6E22E" /></svg>
 );
 
-function Part({ part, className }: { part: string; className?: string }) {
-  return <div className={className}><Player component={PartIcon} inputProps={{ part }} durationInFrames={CYCLE} fps={30} compositionWidth={BOX} compositionHeight={BOX} style={{ width: "100%", height: "100%" }} {...quiet} /></div>;
+function Part({ part, className, onColor = false }: { part: string; className?: string; onColor?: boolean }) {
+  return <div className={className}><Player component={PartIcon} inputProps={{ part, onColor }} durationInFrames={CYCLE} fps={30} compositionWidth={BOX} compositionHeight={BOX} style={{ width: "100%", height: "100%" }} {...quiet} /></div>;
 }
 
 // The one line people paste into Claude Code, with a cobalt light running around its border.
@@ -91,7 +93,7 @@ function Hero() {
 
 function Demo() {
   return (
-    <div className="-mt-28 md:-mt-52">
+    <div className="-mt-4 md:-mt-10">
       <ContainerScroll titleComponent={null}>
         <div className="flex h-full w-full items-center justify-center bg-neutral-100">
           <Player component={Film} durationInFrames={FILM} fps={30} compositionWidth={FW} compositionHeight={FH} style={{ width: "100%", aspectRatio: `${FW} / ${FH}` }} {...quiet} />
@@ -101,11 +103,12 @@ function Demo() {
   );
 }
 
+// Each tile is its part's own brand color. Text is white on cobalt and ink on the others (brand kit rule).
 const PARTS = [
-  { part: "eyes", title: "Eyes", text: "Reads any page, and looks closer at the screen when the text isn't enough.", tint: "bg-[#2D3BFF]/[0.06]", span: "md:col-span-2" },
-  { part: "hands", title: "Hands", text: "Clicks, types and fills in forms, with the sign-ins you already have.", tint: "bg-[#FF6B5B]/[0.08]", span: "" },
-  { part: "ears", title: "Ears", text: "Hears the other side of a phone call as they speak.", tint: "bg-[#A6E22E]/[0.14]", span: "" },
-  { part: "voice", title: "Voice", text: "Speaks on calls and presses keys to get through phone menus.", tint: "bg-[#FFB627]/[0.12]", span: "md:col-span-2" },
+  { part: "eyes", title: "Eyes", text: "Reads any page, and looks closer at the screen when the text isn't enough.", bg: "bg-cobalt", fg: "text-white", sub: "text-white/80", span: "md:col-span-2" },
+  { part: "hands", title: "Hands", text: "Clicks, types and fills in forms, with the sign-ins you already have.", bg: "bg-coral", fg: "text-ink", sub: "text-ink/75", span: "" },
+  { part: "ears", title: "Ears", text: "Hears the other side of a phone call as they speak.", bg: "bg-lime", fg: "text-ink", sub: "text-ink/75", span: "" },
+  { part: "voice", title: "Voice", text: "Speaks on calls and presses keys to get through phone menus.", bg: "bg-marigold", fg: "text-ink", sub: "text-ink/75", span: "md:col-span-2" },
 ];
 
 function Parts() {
@@ -115,10 +118,10 @@ function Parts() {
       <h2 className="mt-3 max-w-3xl font-display text-[40px] leading-[1.02] font-semibold tracking-[-0.03em] md:text-[60px]">Claude Code is the brain. Coase is the body.</h2>
       <BentoGrid className="mt-14 md:auto-rows-[20rem]">
         {PARTS.map((p) => (
-          <BentoGridItem key={p.part} className={cn("rounded-2xl p-5", p.span)}
-            header={<div className={cn("flex min-h-36 flex-1 items-center justify-center rounded-xl", p.tint)}><Part part={p.part} className="h-32 w-32" /></div>}
-            title={<span className="font-display text-[24px] font-semibold tracking-tight text-ink">{p.title}</span>}
-            description={<span className="text-[15px] leading-relaxed text-neutral-600">{p.text}</span>} />
+          <BentoGridItem key={p.part} className={cn("rounded-3xl border-0 p-7 shadow-none hover:shadow-none", p.bg, p.span)}
+            header={<div className="flex flex-1 items-center justify-start"><Part part={p.part} onColor className="h-32 w-32 -ml-3" /></div>}
+            title={<span className={cn("font-display text-[28px] font-semibold tracking-tight", p.fg)}>{p.title}</span>}
+            description={<span className={cn("text-[16px] leading-relaxed", p.sub)}>{p.text}</span>} />
         ))}
       </BentoGrid>
     </section>
