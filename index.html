@@ -1,88 +1,287 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Introducing Coase</title>
-<meta name="description" content="Coase lets your AI agent use your browser and your phone.">
-<meta property="og:title" content="Introducing Coase">
-<meta property="og:description" content="Ask. It's done. Coase lets your AI agent use your browser and your phone.">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="/assets/index-BcmbSYeK.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-Cqazu2Nt.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verb Labs</title>
+  <meta name="description" content="Verb Labs builds software that acts. Makers of Coase." />
+  <meta property="og:title" content="Verb Labs" />
+  <meta property="og:description" content="Software that acts. Makers of Coase." />
+  <link rel="icon" href="/brand/verb-labs-avatar.svg" type="image/svg+xml" />
+  <style>
+    @font-face {
+      font-family: "Inter";
+      font-weight: 400 700;
+      font-display: swap;
+      src: url(/fonts/inter-latin.woff2) format("woff2");
+    }
+
+    :root {
+      --ink: #0B0B0F;
+      --text: #2B2C33;
+      --muted: #6B6D76;
+      --line: #E6E6E9;
+      --soft: #F5F5F6;
+      --blue: #2D3BFF;
+      --edge: clamp(20px, 4vw, 48px);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      color: var(--text);
+      font: 17px/1.65 Inter, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      padding: 0 var(--edge);
+      font-size: 14px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: clamp(56px, 11vh, 128px) 24px 64px;
+    }
+
+    .mark {
+      display: block;
+      margin-bottom: 32px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .mark .s {
+        opacity: 0;
+        transform: translateY(8px);
+        animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .mark .s2 { animation-delay: 0.06s; }
+      .mark .s3 { animation-delay: 0.12s; }
+      .mark .s4 { animation-delay: 0.18s; }
+      @keyframes rise {
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(40px, 6.2vw, 64px);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
+
+    .lead {
+      margin: 24px 0 0;
+      max-width: 34em;
+      font-size: clamp(17px, 1.8vw, 19px);
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .lead + .lead {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 16.5px;
+    }
+
+    .products {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .label {
+      margin: 0 0 18px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .product-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .product-row:hover {
+      border-color: #CFCFD6;
+      box-shadow: 0 10px 30px -16px rgba(11, 11, 15, 0.14);
+    }
+
+    .product-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .product-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .product-name strong {
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .product-desc {
+      margin: 3px 0 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.14s ease;
+    }
+
+    .pill:hover {
+      background: #34353D;
+      text-decoration: none;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 0 var(--edge);
+      padding: 22px 0 36px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 600px) {
+      .product-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
 </head>
 <body>
-<header class="bar">
-  <a class="name" href="/"><img src="/coase.svg" width="20" height="20" alt="">Coase</a>
-  <nav>
-    <a href="https://github.com/verb-labs/verb-labs.github.io/releases">Releases</a>
-    <a href="https://github.com/verb-labs/coase">GitHub</a>
-    <a class="pill small" href="#start">Get Coase</a>
-  </nav>
-</header>
+  <header>
+    <a class="brand" href="/">
+      <svg width="44" height="10" viewBox="0 0 232 52" aria-hidden="true">
+        <rect width="52" height="52" rx="10" fill="#2D3BFF" />
+        <circle cx="86" cy="26" r="26" fill="#FF6B5B" />
+        <path d="M146 6 L168 46 L124 46 Z" fill="#FFB627" stroke="#FFB627" stroke-width="8" stroke-linejoin="round" />
+        <path d="M180 52 V26 A26 26 0 0 1 232 26 V52 Z" fill="#A6E22E" />
+      </svg>
+      Verb Labs
+    </a>
+    <a class="pill" href="https://coase-cloud.vercel.app">Try Coase</a>
+  </header>
 
-<main>
-  <div class="head">
-    <p class="meta"><time datetime="2026-12-13">December 13, 2026</time><span>Product</span></p>
-    <svg class="face" id="face" viewBox="11 16 216 216" aria-hidden="true">
-      <g class="head-all"><g class="sway">
-        <g fill="none" stroke-width="48" stroke-linecap="round">
-          <path class="top" d="M170.51 52.76A84 84 0 0 0 46.58 96.65" stroke="#2D3BFF"/>
-          <path class="smile" d="M48.68 156.82A84 84 0 0 0 195.64 170.97" stroke="#FF6B5B"/>
-        </g>
-        <g class="eyes">
-          <g class="open" fill="#0B0D12"><rect class="eye" x="108" y="96" width="22" height="52" rx="11"/><rect class="eye" x="147" y="96" width="22" height="52" rx="11"/></g>
-          <path class="glad" d="M99 129Q112 99 125 129M152 129Q165 99 178 129" fill="none" stroke="#0B0D12" stroke-width="14" stroke-linecap="round"/>
-        </g>
-      </g></g>
+  <main>
+    <svg class="mark" width="116" height="26" viewBox="0 0 232 52" aria-hidden="true">
+      <rect class="s s1" width="52" height="52" rx="10" fill="#2D3BFF" />
+      <circle class="s s2" cx="86" cy="26" r="26" fill="#FF6B5B" />
+      <path class="s s3" d="M146 6 L168 46 L124 46 Z" fill="#FFB627" stroke="#FFB627" stroke-width="8" stroke-linejoin="round" />
+      <path class="s s4" d="M180 52 V26 A26 26 0 0 1 232 26 V52 Z" fill="#A6E22E" />
     </svg>
-    <h1>Introducing Coase</h1>
-    <p class="dek">Ask. It's done. Coase lets your AI agent use your browser and your phone.</p>
-    <div class="actions">
-      <button class="pill" type="button" data-copy>Copy the setup line</button>
-      <a class="more" href="/setup.md">Read the setup steps</a>
-    </div>
-  </div>
 
-  <div class="stage">
-    <div class="film" id="film" role="img" aria-label="Someone asks Claude Code to book a table for four on Friday at 7. Coase opens the restaurant's page in Chrome, picks the party size, date and time, and reserves. Claude Code says it's done."></div>
-  </div>
+    <h1>Software that acts.</h1>
+    <p class="lead">
+      Verb Labs is an independent software lab building practical tools that turn AI from something you chat with into something that gets real work done.
+    </p>
+    <p class="lead">
+      We focus on fast, reliable interfaces between language models and the apps, browsers, and workflows people already use every day.
+    </p>
 
-  <div class="text">
-    <p>Today we're releasing Coase as a free, open source beta. You ask your agent (Claude Code, Codex, Cursor, or any MCP agent) for something, like a table for four on Friday, and it does it in your own Chrome while you watch.</p>
-    <p>Coase works in the browser you already use, with the accounts you're already signed in to. It stops for your OK before it buys anything, and leaves passwords and codes to you.</p>
+    <section class="products" aria-label="Products">
+      <p class="label">Products</p>
+      <div class="product-row">
+        <div class="product-left">
+          <img src="/coase.svg" width="36" height="36" alt="Coase" />
+          <div>
+            <div class="product-name">
+              <strong>Coase</strong>
+              <span class="tag">Public Beta</span>
+            </div>
+            <p class="product-desc">Give AI eyes, hands, ears, and a voice in your own Chrome.</p>
+          </div>
+        </div>
+        <a class="pill" href="https://coase-cloud.vercel.app">Visit Coase</a>
+      </div>
+    </section>
+  </main>
 
-    <h2>Eyes, hands, ears and a voice</h2>
-    <p>Your agent does the thinking. Coase gives it a way to act.</p>
-  </div>
-
-  <ul class="parts">
-    <li><div class="tile eyes"><div data-part="eyes"></div></div><b>Eyes</b><span>Reads the page, and looks at the screen when it needs to.</span></li>
-    <li><div class="tile hands"><div data-part="hands"></div></div><b>Hands</b><span>Clicks, types and fills in forms.</span></li>
-    <li><div class="tile ears"><div data-part="ears"></div></div><b>Ears</b><span>Hears the other side of a phone call.</span></li>
-    <li><div class="tile voice"><div data-part="voice"></div></div><b>Voice</b><span>Speaks on the call and presses keys in phone menus.</span></li>
-  </ul>
-
-  <div class="text">
-    <h2>Where your data goes</h2>
-    <p>Coase runs on your computer and sends nothing to us. Pages your agent reads go to your agent's AI service, like anything else you share with it. You can read <a href="/setup.md">the setup steps</a> and <a href="/install.sh">the install script</a> before you run them.</p>
-
-    <h2>Open source</h2>
-    <p>All of Coase's code is <a href="https://github.com/verb-labs/coase">on GitHub</a> under AGPL-3.0 (commercial licenses available). Read it, change it, or build on it.</p>
-
-    <h2>Availability</h2>
-    <p>The one-line installer is built for Macs with Apple chips and Chrome, and works with any MCP agent (Claude Code, Codex, Cursor and others). Running <a href="https://github.com/verb-labs/coase#run-it-from-source">from source</a> also works on Intel Macs, Linux and Windows. For phone calls, you also need a Google Voice number.</p>
-
-    <h2 id="start">Get started</h2>
-    <p>Paste this into your agent. It installs Coase and shows you the one step to do in Chrome.</p>
-    <div class="copy"><code id="line">Set up Coase for me: https://verb-labs.github.io/setup.md</code><button class="pill small" type="button" data-copy>Copy</button></div>
-  </div>
-</main>
-
-<footer>
-  <span class="made"><svg width="52" height="12" viewBox="0 0 232 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#2D3BFF"/><circle cx="86" cy="26" r="26" fill="#FF6B5B"/><path d="M146 6 L168 46 L124 46 Z" fill="#FFB627" stroke="#FFB627" stroke-width="8" stroke-linejoin="round"/><path d="M180 52 V26 A26 26 0 0 1 232 26 V52 Z" fill="#A6E22E"/></svg>Made by Verb Labs</span>
-  <a href="https://github.com/verb-labs/verb-labs.github.io/releases">Releases</a>
-  <a href="https://github.com/verb-labs/coase">GitHub</a>
-</footer>
+  <footer>
+    <span>© 2026 Verb Labs</span>
+    <a href="https://coase-cloud.vercel.app">Coase</a>
+  </footer>
 </body>
 </html>
