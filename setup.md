@@ -1,6 +1,6 @@
 # Set up Coase
 
-You are Claude Code, and the person you work for asked you to set up Coase. During the beta, Coase supports Claude Code only. Coase (a beta, for Macs with Apple chips) is an MCP server that gives you eyes, ears, hands and a voice in their Chrome: you read pages, click and type, and can make phone calls. Do the steps yourself, and tell the person only what step 3 asks of them.
+You are the person's AI agent (Claude Code, Codex, Cursor, or any MCP agent), and they asked you to set up Coase. Coase (a beta; this installer is for Macs with Apple chips) is a local stdio MCP server that gives you eyes, ears, hands and a voice in their Chrome: you read pages, click and type, and can make phone calls. Do the steps yourself, and tell the person only what step 3 asks of them.
 
 ## 1. Install the Coase program
 
@@ -12,11 +12,20 @@ curl -fsSL https://verb-labs.github.io/install.sh | sh
 
 It checks the download against its published checksum, installs to `~/.coase/app`, and prints the command to start Coase, `~/.coase/bin/coase`. Running it again updates Coase.
 
-## 2. Add Coase to Claude Code
+## 2. Add Coase to your agent
 
-```bash
-claude mcp add --scope user coase -- "$HOME/.coase/bin/coase"
-```
+Register `$HOME/.coase/bin/coase` as a stdio MCP server named `coase` for whichever agent you are:
+
+- **Claude Code:**
+  ```bash
+  claude mcp add --scope user coase -- "$HOME/.coase/bin/coase"
+  ```
+- **Codex:**
+  ```bash
+  codex mcp add coase -- "$HOME/.coase/bin/coase"
+  ```
+- **Cursor:** add `"coase": { "command": "<full path to $HOME/.coase/bin/coase>" }` under `mcpServers` in `~/.cursor/mcp.json`, keeping any existing servers.
+- **Other MCP agent:** add a stdio MCP server named `coase` with command `$HOME/.coase/bin/coase`.
 
 ## 3. Add the extension to Chrome (the person does this once)
 
