@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { Player } from "@remotion/player";
 import { PartIcon, CYCLE, BOX } from "./remotion";
 import { Film, WIDE, TALL, FILM } from "./film";
+import { cheer } from "./face";
 import "./page.css";
 
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,6 +27,7 @@ for (const b of document.querySelectorAll("[data-copy]")) {
   b.onclick = async () => {
     await navigator.clipboard.writeText(line.textContent);
     b.textContent = "Copied";
+    cheer();
     setTimeout(() => (b.textContent = label), 1600);
   };
 }

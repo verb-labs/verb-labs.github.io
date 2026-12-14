@@ -21,9 +21,26 @@ a:hover { text-decoration-color: currentColor; }
 .pill.small { height: 36px; padding: 0 16px; font-size: 14px; }
 .pill:hover { background: #34353D; }
 
-.head { max-width: 860px; margin: 0 auto; padding: clamp(56px, 9vw, 112px) 24px clamp(48px, 6vw, 72px); text-align: center; }
+.head { max-width: 860px; margin: 0 auto; padding: clamp(40px, 6vw, 76px) 24px clamp(48px, 6vw, 72px); text-align: center; }
 .meta { display: flex; justify-content: center; gap: 16px; color: var(--ink); font-size: 14px; }
 .meta span { color: var(--muted); }
+
+/* The logo, alive (face.js moves it). Origins are in the drawing's own units: its center. */
+.face { display: block; width: clamp(112px, 13vw, 156px); margin: 28px auto 0; overflow: visible; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.face .head-all { transform-origin: 124px 210px; }
+.face .sway, .face .top, .face .smile { transform-origin: 124px 124px; }
+.face .top, .face .smile { transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); }
+.face .eyes { transition: transform .22s ease-out; }
+.face .eye { transform-box: fill-box; transform-origin: center; }
+.face .glad, .face.happy .open { opacity: 0; }
+.face.happy .glad { opacity: 1; }
+.face.happy .top { transform: rotate(-5deg) translateY(-4px); }
+.face.happy .smile { transform: rotate(-7deg) translateY(5px); }
+@media (prefers-reduced-motion: no-preference) {
+  .face .sway { animation: sway 5.5s ease-in-out infinite; }
+  @keyframes sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: translateY(-4px) rotate(2.5deg); } }
+}
+
 h1 { margin-top: 24px; font-size: clamp(42px, 6.4vw, 72px); line-height: 1.04; letter-spacing: -0.04em; }
 .dek { max-width: 30em; margin: 24px auto 0; font-size: clamp(17px, 1.6vw, 19px); line-height: 1.5; text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 24px; margin-top: 32px; }
