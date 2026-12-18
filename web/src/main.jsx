@@ -21,11 +21,16 @@ for (const el of document.querySelectorAll("[data-part]")) createRoot(el).render
   <Player component={PartIcon} inputProps={{ part: el.dataset.part, onColor: true }} durationInFrames={CYCLE} compositionWidth={BOX} compositionHeight={BOX} style={{ width: "100%", height: "100%" }} {...quiet} />,
 );
 
-const line = document.getElementById("line");
 for (const b of document.querySelectorAll("[data-copy]")) {
+  const line = document.getElementById(b.dataset.copy);
   const label = b.textContent;
   b.onclick = async () => {
-    await navigator.clipboard.writeText(line.textContent);
+    try {
+      await navigator.clipboard.writeText(line.textContent);
+    } catch {
+      window.prompt("Copy this text", line.textContent);
+      return;
+    }
     b.textContent = "Copied";
     cheer();
     setTimeout(() => (b.textContent = label), 1600);

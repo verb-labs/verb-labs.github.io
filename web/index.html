@@ -3,25 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Introducing Coase</title>
-<meta name="description" content="Coase lets Claude Code use your browser and your phone.">
-<meta property="og:title" content="Introducing Coase">
-<meta property="og:description" content="Ask. It's done. Coase lets Claude Code use your browser and your phone.">
+<title>Coase — Give your AI hands</title>
+<meta name="description" content="Let your AI assistant use Chrome with the accounts you already use.">
+<meta property="og:title" content="Coase — Give your AI hands">
+<meta property="og:description" content="Connect your AI assistant to Chrome with Coase.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 </head>
 <body>
 <header class="bar">
   <a class="name" href="/"><img src="/coase.svg" width="20" height="20" alt="">Coase</a>
   <nav>
-    <a href="https://github.com/verb-labs/verb-labs.github.io/releases">Releases</a>
+    <a href="#start">Local</a>
     <a href="https://github.com/verb-labs/coase">GitHub</a>
-    <a class="pill small" href="#start">Get Coase</a>
+    <a class="pill small" href="#connect">Connect your AI</a>
   </nav>
 </header>
 
 <main>
   <div class="head">
-    <p class="meta"><time datetime="2026-12-13">December 13, 2026</time><span>Product</span></p>
     <svg class="face" id="face" viewBox="11 16 216 216" aria-hidden="true">
       <g class="head-all"><g class="sway">
         <g fill="none" stroke-width="48" stroke-linecap="round">
@@ -34,11 +33,11 @@
         </g>
       </g></g>
     </svg>
-    <h1>Introducing Coase</h1>
-    <p class="dek">Ask. It's done. Coase lets Claude Code use your browser and your phone.</p>
+    <h1>Give your AI hands.</h1>
+    <p class="dek">Connect your AI assistant to Chrome. Let it search, click and fill out forms using the accounts you’re already signed in to.</p>
     <div class="actions">
-      <button class="pill" type="button" data-copy>Copy the setup line</button>
-      <a class="more" href="/setup.md">Read the setup steps</a>
+      <a class="pill" href="#connect">Connect your AI</a>
+      <a class="more" href="#cloud">Try Coase Cloud</a>
     </div>
   </div>
 
@@ -47,11 +46,23 @@
   </div>
 
   <div class="text">
-    <p>Today we're releasing Coase as a free, open source beta. You ask Claude Code for something, like a table for four on Friday, and it does it in your own Chrome while you watch.</p>
-    <p>Coase works in the browser you already use, with the accounts you're already signed in to. It stops for your OK before it buys anything, and leaves passwords and codes to you.</p>
+    <h2 id="connect">Coase Connect</h2>
+    <p>Ask your assistant to find a table for four on Friday. It can check availability in your Chrome and show you the options right in the conversation.</p>
+    <p>Connect is in beta. You’ll need an approved Coase account and an assistant that supports remote MCP with OAuth.</p>
+    <ol>
+      <li><a href="https://coase-cloud.vercel.app/">Sign in to Coase</a> and pair the Coase extension using Connect Chrome.</li>
+      <li>Add the server URL below in your assistant’s MCP settings and authorize access with the same Coase account.</li>
+      <li>Keep Chrome open and ask your assistant to check the connection.</li>
+    </ol>
+    <div class="copy"><code id="endpoint">https://api.coase-cloud.workers.dev/mcp</code><button class="pill small" type="button" data-copy="endpoint" aria-label="Copy MCP server URL">Copy URL</button></div>
+    <p>Page content passes through Coase to your assistant. Connect only assistants you trust with your signed-in accounts.</p>
 
-    <h2>Eyes, hands, ears and a voice</h2>
-    <p>Claude Code does the thinking. Coase gives it a way to act.</p>
+    <h2 id="cloud">Don’t have an agent? Use ours.</h2>
+    <p>With Coase Cloud, you can give a task directly to Coase or schedule it to run again. Try asking it to check your favorite restaurant every Friday morning for an open table.</p>
+    <p><a class="more" href="https://coase-cloud.vercel.app/">Open Coase Cloud</a></p>
+
+    <h2 id="start">Run Coase locally for free</h2>
+    <p>Use the <a href="https://github.com/verb-labs/coase">open-source MCP server</a> with a local agent like Claude Code. The local setup also supports phone calls through Google Voice.</p>
   </div>
 
   <ul class="parts">
@@ -62,18 +73,10 @@
   </ul>
 
   <div class="text">
-    <h2>Where your data goes</h2>
-    <p>Coase runs on your Mac and sends nothing to us. Pages Claude Code reads go to Anthropic, like anything else you share with it. You can read <a href="/setup.md">the setup steps</a> and <a href="/install.sh">the install script</a> before you run them.</p>
-
-    <h2>Open source</h2>
-    <p>All of Coase's code is <a href="https://github.com/verb-labs/coase">on GitHub</a> under the MIT License. Read it, change it, or build on it.</p>
-
-    <h2>Availability</h2>
-    <p>You need a Mac with an Apple chip, Chrome, and Claude Code. For phone calls, you also need a Google Voice number.</p>
-
-    <h2 id="start">Get started</h2>
+    <h2>Set up Coase Local</h2>
+    <p>The <a href="/setup.md">quick setup</a> uses Chrome on a Mac with Apple silicon.</p>
     <p>Paste this into Claude Code. It installs Coase and shows you the one step to do in Chrome.</p>
-    <div class="copy"><code id="line">Set up Coase for me: https://verb-labs.github.io/setup.md</code><button class="pill small" type="button" data-copy>Copy</button></div>
+    <div class="copy"><code id="line">Set up Coase for me: https://verb-labs.github.io/setup.md</code><button class="pill small" type="button" data-copy="line">Copy</button></div>
   </div>
 </main>
 
